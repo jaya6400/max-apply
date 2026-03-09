@@ -224,6 +224,10 @@ class FormFiller:
         if "linkedin" in label_lower or "profile url" in label_lower or "profile link" in label_lower:
             return user_data['linkedin']
         
+        # Location/City
+        if "city" in label_lower or "location" in label_lower or "current location" in label_lower or "where are you based" in label_lower:
+            return user_data.get('location', 'Jamshedpur')
+        
         # If no rule matches, ask Nova for complex fields
         return self.ask_nova_what_to_fill(field_label, user_data)
     

@@ -1,0 +1,254 @@
+'use client'
+import { useState } from 'react'
+
+interface UserData {
+  name: string
+  email: string
+  phone: string
+  linkedin: string
+  experienceYears: string
+  experienceMonths: string
+  location: string
+}
+
+interface StatusItem {
+  job: string
+  status: string
+}
+
+export default function Home() {
+  const [userData, setUserData] = useState<UserData>({
+    name: '',
+    email: '',
+    phone: '',
+    linkedin: '',
+    experienceYears: '0',
+    experienceMonths: '0',
+    location: 'Jamshedpur'
+  })
+  
+  const [jobUrls, setJobUrls] = useState('')
+  const [status, setStatus] = useState<StatusItem[]>([])
+  const [isRunning, setIsRunning] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    
+    const urls = jobUrls.split('\n').filter(url => url.trim())
+    
+    if (urls.length === 0) {
+      alert('Please enter at least one job URL')
+      return
+    }
+    
+    setIsRunning(true)
+    setStatus([{ job: 'Starting automation...', status: '🔄' }])
+    
+    // TODO: Call backend API
+    console.log('User Data:', userData)
+    console.log('Job URLs:', urls)
+    
+    // Simulate for now
+    setTimeout(() => {
+      setStatus([
+        { job: urls[0], status: '✅ Applied' },
+        { job: urls[1] || 'Job 2', status: '🔄 Processing...' }
+      ])
+    }, 2000)
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+      <div className="max-w-4xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <h1 className="text-5xl font-bold text-gray-900 mb-2">
+            MaxApply
+          </h1>
+          <p className="text-xl text-gray-600">
+            AI-Powered LinkedIn Job Application Automation
+          </p>
+          <p className="text-sm text-gray-500 mt-2">
+            Apply to multiple jobs in minutes, not hours
+          </p>
+        </div>
+
+        {/* Main Form */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
+          <form onSubmit={handleSubmit}>
+            {/* Personal Info Section */}
+            <div className="mb-8">
+              <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+                Your Information
+              </h2>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g., Jaya Dubey"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.name}
+                    onChange={(e) => setUserData({...userData, name: e.target.value})}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Email *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="your.email@gmail.com"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.email}
+                    onChange={(e) => setUserData({...userData, email: e.target.value})}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="9876543210"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.phone}
+                    onChange={(e) => setUserData({...userData, phone: e.target.value})}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    LinkedIn Profile URL *
+                  </label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://linkedin.com/in/yourprofile"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.linkedin}
+                    onChange={(e) => setUserData({...userData, linkedin: e.target.value})}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Experience (Years)
+                  </label>
+                  <select
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.experienceYears}
+                    onChange={(e) => setUserData({...userData, experienceYears: e.target.value})}
+                  >
+                    {[...Array(11)].map((_, i) => (
+                      <option key={i} value={i}>{i} years</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Experience (Months)
+                  </label>
+                  <select
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.experienceMonths}
+                    onChange={(e) => setUserData({...userData, experienceMonths: e.target.value})}
+                  >
+                    {[...Array(12)].map((_, i) => (
+                      <option key={i} value={i}>{i} months</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Location
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Jamshedpur"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    value={userData.location}
+                    onChange={(e) => setUserData({...userData, location: e.target.value})}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Job URLs Section */}
+            <div className="mb-8">
+              <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+                Job URLs
+              </h2>
+              <p className="text-sm text-gray-600 mb-4">
+                Paste LinkedIn job URLs (one per line). Only Easy Apply jobs will work.
+              </p>
+              <textarea
+                placeholder="https://www.linkedin.com/jobs/view/123456789&#10;https://www.linkedin.com/jobs/view/987654321&#10;https://www.linkedin.com/jobs/view/456789123"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-sm"
+                rows={6}
+                value={jobUrls}
+                onChange={(e) => setJobUrls(e.target.value)}
+              />
+              <p className="text-xs text-gray-500 mt-2">
+                💡 Tip: Go to LinkedIn → Jobs → Filter by "Easy Apply" → Copy job URLs
+              </p>
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isRunning}
+              className={`w-full py-4 rounded-lg font-semibold text-lg transition-all ${
+                isRunning 
+                  ? 'bg-gray-400 cursor-not-allowed' 
+                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl'
+              }`}
+            >
+              {isRunning ? '🔄 Running...' : '🚀 Start AutoApply'}
+            </button>
+          </form>
+        </div>
+
+        {/* Status Section */}
+        {status.length > 0 && (
+          <div className="bg-white rounded-2xl shadow-xl p-8">
+            <h2 className="text-2xl font-semibold mb-4 text-gray-800">
+              Application Status
+            </h2>
+            <div className="space-y-3">
+              {status.map((item, idx) => (
+                <div 
+                  key={idx} 
+                  className="flex justify-between items-center p-4 bg-gray-50 rounded-lg border border-gray-200"
+                >
+                  <span className="text-sm text-gray-700 truncate flex-1 mr-4">
+                    {item.job}
+                  </span>
+                  <span className="font-semibold text-sm whitespace-nowrap">
+                    {item.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Footer */}
+        <div className="text-center mt-8 text-gray-500 text-sm">
+          <p>Built with Amazon Nova AI • Powered by Selenium</p>
+          <p className="mt-2">💡 Make sure you&apos;re logged into LinkedIn in your browser</p>
+        </div>
+      </div>
+    </div>
+  )
+}

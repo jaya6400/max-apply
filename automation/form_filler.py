@@ -391,6 +391,58 @@ Reply with exact option:"""
         for dropdown in dropdowns:
             print(f"\n🧠 Dropdown: '{dropdown['label'][:60]}...'")
             
+            label_lower = dropdown['label'].lower()
+            
+            # Rule 1: Phone country code
+            if "country code" in label_lower or "phone country" in label_lower:
+                india_option = None
+                for option in dropdown['options']:
+                    if "india" in option.lower() and "+91" in option:
+                        india_option = option
+                        break
+                
+                if india_option:
+                    print(f"  🎯 Auto-selecting India (+91)")
+                    if self.fill_dropdown(dropdown, india_option):
+                        filled_count += 1
+                    continue
+                else:
+                    print(f"  ⚠️  India (+91) not found in options")
+            
+            # Rule 2: Email dropdown (skip placeholders!)
+            if "email" in label_lower and len(dropdown['options']) <= 10:
+                user_email = user_data.get('email', '').lower()
+                
+                # Filter out placeholder options
+                placeholder_texts = ['select an option', 'select', 'choose', 'please select', '']
+                valid_options = [
+                    opt for opt in dropdown['options'] 
+                    if opt.strip().lower() not in placeholder_texts
+                ]
+                
+                if not valid_options:
+                    print(f"  ⏭️  No valid email options (all placeholders)")
+                    continue
+                
+                # Try to match user's email
+                matched = False
+                for option in valid_options:
+                    if user_email in option.lower():
+                        print(f"  🎯 Matched email: {option}")
+                        if self.fill_dropdown(dropdown, option):
+                            filled_count += 1
+                        matched = True
+                        break
+                
+                if not matched:
+                    # Pick first valid option
+                    print(f"  🎯 Using first valid option: {valid_options[0]}")
+                    if self.fill_dropdown(dropdown, valid_options[0]):
+                        filled_count += 1
+                
+                continue
+            
+            # Rule 3: Use Nova for complex dropdowns
             choice = self.ask_nova_for_dropdown_choice(
                 dropdown['label'], 
                 dropdown['options'], 

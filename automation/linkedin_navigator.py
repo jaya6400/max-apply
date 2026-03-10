@@ -107,6 +107,7 @@ Examples:
     parser.add_argument('--exp-years', default='0', help='Years of experience (default: 0)')
     parser.add_argument('--exp-months', default='0', help='Additional months of experience (default: 0)')
     parser.add_argument('--location', default='Jamshedpur', help='Your city/location (default: Jamshedpur)')
+    parser.add_argument('--country-code', default='India (+91)', help='Phone country code (default: India (+91))')
     parser.add_argument('-j', '--job-url', help='Job URL to apply (optional)')
     parser.add_argument('--submit', action='store_true', help='Actually submit application (default: test mode)')
     
@@ -120,7 +121,8 @@ Examples:
         "linkedin": args.linkedin,
         "experience_years": args.exp_years,
         "experience_months": args.exp_months,
-        "location": args.location
+        "location": args.location,
+        "country_code": args.country_code
     }
     
     print("🧪 MaxApply - LinkedIn Job Application Automation\n")
@@ -131,6 +133,7 @@ Examples:
     print(f"   Phone: {USER_DATA['phone']}")
     print(f"   Experience: {USER_DATA['experience_years']} years, {USER_DATA['experience_months']} months")
     print(f"   Location: {USER_DATA['location']}")
+    print(f"   Country Code: {USER_DATA['country_code']}")
     print()
     
     if not args.submit:

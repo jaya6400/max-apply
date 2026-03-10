@@ -346,7 +346,7 @@ Reply with exact option:"""
             return "SKIP"
             
         except Exception as e:
-            print(f"❌ Nova error: {e}")
+            print(f" Nova error: {e}")
             return "SKIP"
     
     def fill_field(self, field, value):
@@ -358,11 +358,11 @@ Reply with exact option:"""
             element.send_keys(value)
             time.sleep(0.5)
             
-            print(f"  ✅ Filled with: {value}")
+            print(f" Filled with: {value}")
             return True
             
         except Exception as e:
-            print(f"  ❌ Error: {e}")
+            print(f"   Error: {e}")
             return False
     
     def fill_dropdown(self, dropdown, choice):
@@ -372,11 +372,11 @@ Reply with exact option:"""
             select.select_by_visible_text(choice)
             time.sleep(0.5)
             
-            print(f"  ✅ Selected: {choice}")
+            print(f"   Selected: {choice}")
             return True
             
         except Exception as e:
-            print(f"  ❌ Error selecting: {e}")
+            print(f"   Error selecting: {e}")
             return False
     
     def smart_fill_dropdowns(self, user_data):
@@ -389,7 +389,7 @@ Reply with exact option:"""
         filled_count = 0
         
         for dropdown in dropdowns:
-            print(f"\n🧠 Dropdown: '{dropdown['label'][:60]}...'")
+            print(f"\n Dropdown: '{dropdown['label'][:60]}...'")
             
             label_lower = dropdown['label'].lower()
             
@@ -402,12 +402,12 @@ Reply with exact option:"""
                         break
                 
                 if india_option:
-                    print(f"  🎯 Auto-selecting India (+91)")
+                    print(f"   Auto-selecting India (+91)")
                     if self.fill_dropdown(dropdown, india_option):
                         filled_count += 1
                     continue
                 else:
-                    print(f"  ⚠️  India (+91) not found in options")
+                    print(f"    India (+91) not found in options")
             
             # Rule 2: Email dropdown (skip placeholders!)
             if "email" in label_lower and len(dropdown['options']) <= 10:
@@ -421,14 +421,14 @@ Reply with exact option:"""
                 ]
                 
                 if not valid_options:
-                    print(f"  ⏭️  No valid email options (all placeholders)")
+                    print(f"  ⏭  No valid email options (all placeholders)")
                     continue
                 
                 # Try to match user's email
                 matched = False
                 for option in valid_options:
                     if user_email in option.lower():
-                        print(f"  🎯 Matched email: {option}")
+                        print(f"   Matched email: {option}")
                         if self.fill_dropdown(dropdown, option):
                             filled_count += 1
                         matched = True
@@ -436,7 +436,7 @@ Reply with exact option:"""
                 
                 if not matched:
                     # Pick first valid option
-                    print(f"  🎯 Using first valid option: {valid_options[0]}")
+                    print(f"   Using first valid option: {valid_options[0]}")
                     if self.fill_dropdown(dropdown, valid_options[0]):
                         filled_count += 1
                 
@@ -450,19 +450,19 @@ Reply with exact option:"""
             )
             
             if choice == "SKIP":
-                print(f"  ⏭️  Skipping")
+                print(f"  ⏭  Skipping")
                 continue
             
             if self.fill_dropdown(dropdown, choice):
                 filled_count += 1
         
         if filled_count > 0:
-            print(f"\n✅ Filled {filled_count}/{len(dropdowns)} dropdowns")
+            print(f"\n Filled {filled_count}/{len(dropdowns)} dropdowns")
         return True
     
     def smart_fill_form(self, user_data):
         """Fill the current form page (text inputs AND dropdowns)"""
-        print("\n🤖 Filling current page...")
+        print("\n Filling current page...")
         
         # Fill text fields
         fields = self.find_form_fields()
@@ -470,20 +470,20 @@ Reply with exact option:"""
         if fields:
             filled_count = 0
             for field in fields:
-                print(f"\n🧠 Field: '{field['label'][:60]}...'")
+                print(f"\n Field: '{field['label'][:60]}...'")
                 
                 # Use smart matching (rules + Nova fallback)
                 value = self.smart_field_match(field['label'], user_data)
                 
                 if value == "SKIP":
-                    print(f"  ⏭️  Skipping")
+                    print(f"  ⏭  Skipping")
                     continue
                 
                 if self.fill_field(field, value):
                     filled_count += 1
             
             if filled_count > 0:
-                print(f"\n✅ Filled {filled_count}/{len(fields)} text fields")
+                print(f"\n Filled {filled_count}/{len(fields)} text fields")
         
         # Fill dropdowns
         self.smart_fill_dropdowns(user_data)
@@ -526,7 +526,7 @@ Reply with exact option:"""
             return None, None
             
         except Exception as e:
-            print(f"❌ Error finding next button: {e}")
+            print(f" Error finding next button: {e}")
             return None, None
     
     def find_submit_button(self):
@@ -552,19 +552,19 @@ Reply with exact option:"""
             return None
             
         except Exception as e:
-            print(f"❌ Error finding submit button: {e}")
+            print(f" Error finding submit button: {e}")
             return None
     
     def complete_application(self, user_data, actually_submit=False):
         """Complete entire multi-step application"""
-        print("\n🚀 Starting complete application flow...")
+        print("\n Starting complete application flow...")
         
-        max_steps = 5
+        max_steps = 10
         current_step = 1
         
         while current_step <= max_steps:
             print(f"\n{'='*60}")
-            print(f"📄 STEP {current_step}")
+            print(f" STEP {current_step}")
             print(f"{'='*60}")
             
             # Fill current page
@@ -577,7 +577,7 @@ Reply with exact option:"""
             
             if next_button:
                 button_text = next_button.text or next_button.get_attribute("aria-label") or "Next"
-                print(f"\n➡️  Clicking '{button_text}' button...")
+                print(f"\n Clicking '{button_text}' button...")
                 
                 # Use JavaScript click (more reliable)
                 try:
@@ -593,27 +593,27 @@ Reply with exact option:"""
             submit_button = self.find_submit_button()
             
             if submit_button:
-                print(f"\n✅ Found Submit button: '{submit_button.text}'")
+                print(f"\n Found Submit button: '{submit_button.text}'")
                 
                 if actually_submit:
-                    print("\n🎯 SUBMITTING APPLICATION...")
+                    print("\n SUBMITTING APPLICATION...")
                     try:
                         self.driver.execute_script("arguments[0].click();", submit_button)
                     except:
                         submit_button.click()
                     time.sleep(3)
-                    print("\n🎉 APPLICATION SUBMITTED!")
+                    print("\n APPLICATION SUBMITTED!")
                     return True
                 else:
-                    print("\n⚠️  NOT submitting (test mode)")
+                    print("\n  NOT submitting (test mode)")
                     print("   Use --submit flag to submit for real")
                     return True
             
             # No next, no submit - we're done
-            print("\n✅ No more buttons found - application complete!")
+            print("\n No more buttons found - application complete!")
             break
         
         if current_step > max_steps:
-            print(f"\n⚠️  Stopped after {max_steps} steps (safety limit)")
+            print(f"\n  Stopped after {max_steps} steps (safety limit)")
         
         return True

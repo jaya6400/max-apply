@@ -30,6 +30,7 @@ export default function Home() {
   const [jobUrls, setJobUrls] = useState('')
   const [status, setStatus] = useState<StatusItem[]>([])
   const [isRunning, setIsRunning] = useState(false)
+  const [testMode, setTestMode] = useState(true)  // Default to test mode
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -44,17 +45,39 @@ export default function Home() {
     setIsRunning(true)
     setStatus([{ job: 'Starting automation...', status: '🔄' }])
     
-    // TODO: Call backend API
-    console.log('User Data:', userData)
-    console.log('Job URLs:', urls)
-    
-    // Simulate for now
-    setTimeout(() => {
-      setStatus([
-        { job: urls[0], status: '✅ Applied' },
-        { job: urls[1] || 'Job 2', status: '🔄 Processing...' }
-      ])
-    }, 2000)
+    try {
+      // Call our API
+      const response = await fetch('/api/apply', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          userData,
+          jobUrls: urls,
+          testMode
+        })
+      })
+
+      const data = await response.json()
+      
+      if (data.success) {
+        setStatus(data.results)
+      } else {
+        setStatus([{
+          job: 'Error',
+          status: '❌ ' + data.error
+        }])
+      }
+      
+    } catch (error: any) {
+      setStatus([{
+        job: 'Error',
+        status: '❌ ' + error.message
+      }])
+    } finally {
+      setIsRunning(false)
+    }
   }
 
   return (
@@ -118,7 +141,7 @@ export default function Home() {
                   <input
                     type="tel"
                     required
-                    placeholder="9876543210"
+                    placeholder="9xxxxxxxxx"
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     value={userData.phone}
                     onChange={(e) => setUserData({...userData, phone: e.target.value})}
@@ -204,6 +227,19 @@ export default function Home() {
               </p>
             </div>
 
+            <div className="mb-4 flex items-center gap-3 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+              <input
+                type="checkbox"
+                id="testMode"
+                checked={testMode}
+                onChange={(e) => setTestMode(e.target.checked)}
+                className="w-5 h-5"
+              />
+              <label htmlFor="testMode" className="text-sm font-medium text-gray-700">
+                Test Mode (Don't actually submit - just fill forms)
+              </label>
+            </div>
+
             {/* Submit Button */}
             <button
               type="submit"
@@ -211,10 +247,16 @@ export default function Home() {
               className={`w-full py-4 rounded-lg font-semibold text-lg transition-all ${
                 isRunning 
                   ? 'bg-gray-400 cursor-not-allowed' 
-                  : 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl'
+                  : testMode
+                    ? 'bg-yellow-500 hover:bg-yellow-600 text-white shadow-lg hover:shadow-xl'
+                    : 'bg-red-600 hover:bg-red-700 text-white shadow-lg hover:shadow-xl'
               }`}
             >
-              {isRunning ? '🔄 Running...' : '🚀 Start AutoApply'}
+              {isRunning 
+                ? '🔄 Running...' 
+                : testMode 
+                  ? '🧪 Test Run (Won\'t Submit)' 
+                  : '🎯 Apply For Real (WILL SUBMIT)'}
             </button>
           </form>
         </div>

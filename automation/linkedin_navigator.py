@@ -1,5 +1,11 @@
 import time
-import argparse
+import argparse, sys, io
+
+# Fix Windows encoding issues
+if sys.platform == 'win32':
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8', errors='replace')
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -7,15 +13,30 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.chrome.service import Service
 from webdriver_manager.chrome import ChromeDriverManager
 from form_filler import FormFiller
-
+from cookie_manager import save_cookies, load_cookies
 
 class LinkedInNavigator:
-    def __init__(self):
-        self.driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
+    def __init__(self, headless=False):
+        options = webdriver.ChromeOptions()
+        if headless:
+            options.add_argument('--headless=new')
+            options.add_argument('--disable-gpu')
+            options.add_argument('--no-sandbox')
+        
+        self.driver = webdriver.Chrome(
+            service=Service(ChromeDriverManager().install()),
+            options=options
+        )
         self.wait = WebDriverWait(self.driver, 10)
     
     def login_manual(self):
         """Open LinkedIn and wait for manual login"""
+        # Try to load existing cookies first
+        if load_cookies(self.driver):
+            print("✅ Using saved session")
+            return
+        
+        # If no cookies, do manual login
         print("🔐 Opening LinkedIn login page...")
         self.driver.get("https://www.linkedin.com/login")
         
@@ -29,6 +50,10 @@ class LinkedInNavigator:
         print("="*60 + "\n")
         
         input()
+        
+        # Save cookies for future use
+        save_cookies(self.driver)
+        
         print("✅ Continuing with automation...")
         time.sleep(2)
     
@@ -110,7 +135,9 @@ Examples:
     parser.add_argument('--country-code', default='India (+91)', help='Phone country code (default: India (+91))')
     parser.add_argument('-j', '--job-url', help='Job URL to apply (optional)')
     parser.add_argument('--submit', action='store_true', help='Actually submit application (default: test mode)')
-    
+    parser.add_argument('--headless', action='store_true', help='Run in headless mode (no browser window)')
+
+    # Parse arguments FIRST ✅
     args = parser.parse_args()
     
     # Build user data from arguments
@@ -142,7 +169,8 @@ Examples:
     else:
         print("🎯 LIVE MODE: Will submit application!\n")
     
-    nav = LinkedInNavigator()
+    # Create navigator with headless option ✅
+    nav = LinkedInNavigator(headless=args.headless)
     
     try:
         # Step 1: Login
@@ -186,7 +214,8 @@ Examples:
                     print("\n💡 Run with --submit flag to actually apply")
                 
             print("\n💰 Estimated cost: ~$0.15 - $0.25")
-            input("\nPress Enter to close browser...")
+            if not args.headless:
+                input("\nPress Enter to close browser...")
         
         else:
             print("\n⚠️  This job doesn't have Easy Apply")

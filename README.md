@@ -2,28 +2,13 @@
 
 > Apply to 10+ LinkedIn jobs in minutes using Amazon Nova AI
 
-You're Absolutely Right! 🎯
-Let me redesign the top section with:
-
-Live demo link first (clean, no banner clutter)
-Embedded video (plays right there, no click needed)
-Simpler, cleaner architecture
-
-
-Updated README.md (Top Section)
-markdown# MaxApply - AI-Powered LinkedIn Job Automation
-
-> Apply to 10+ LinkedIn jobs in minutes using Amazon Nova AI
-
-**🔗 Live Demo:** [Link](https://max-apply.vercel.app)
+**🔗 Live Demo:** __[Website Link](https://max-apply.vercel.app)__
 
 ---
 
 ## 📺 Demo Video
 
 https://github.com/user-attachments/assets/your-video-id-here.mp4
-
-> *3-minute walkthrough showing bulk job application with AI-powered form filling*
 
 ---
 

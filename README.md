@@ -2,17 +2,13 @@
 
 > Apply to 10+ LinkedIn jobs in minutes using Amazon Nova AI
 
-**🔗 Live Demo:** __[Website Link](https://max-apply.vercel.app)__
+**🔗 Live Deployment:** **_[Website Link](https://max-apply.vercel.app)_**
 
 ---
 
-## 📺 Demo Video
+**📺 Demo Video**
 
 https://github.com/user-attachments/assets/your-video-id-here.mp4
-
----
-
-Built for **Amazon Nova Hackathon 2026** | Category: UI Automation
 
 ---
 
@@ -275,6 +271,6 @@ cd frontend && npm run dev
 
 <div align="center">
 
-**Built with ❤️ using Amazon Nova AI**
+**Built with ❤️ using Amazon Nova AI | Category: UI Automation**
 
 </div>

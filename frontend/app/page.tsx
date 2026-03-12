@@ -96,6 +96,31 @@ export default function Home() {
           </p>
         </div>
 
+        {/* Simple Demo Banner */}
+        <a
+          href="https://youtube.com/your-demo-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block bg-blue-600 hover:bg-blue-700 text-white rounded-xl p-5 mb-6 transition-all shadow-lg hover:shadow-xl"
+        >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="bg-white/20 p-2 rounded-lg">
+                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-semibold">Watch 3-Minute Demo</p>
+                  <p className="text-blue-100 text-sm">See how AI automates job applications</p>
+                </div>
+              </div>
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+        </a>
+
         {/* Main Form */}
         <div className="bg-white rounded-2xl shadow-xl p-8 mb-6">
           <form onSubmit={handleSubmit}>

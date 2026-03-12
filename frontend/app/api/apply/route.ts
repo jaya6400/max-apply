@@ -8,32 +8,64 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
     const { userData, jobUrls, testMode } = body
 
-    // Path to your Python script
-    const pythonScript = path.join(process.cwd(), '..', 'automation', 'linkedin_navigator.py')
+    // Handle single URL (string) or convert from array
+    let jobUrl: string
     
-    const results = []
-
-    // Process each job URL
-    for (const jobUrl of jobUrls) {
-      console.log(`Processing: ${jobUrl}`)
-      
-      try {
-        const result = await runPythonScript(pythonScript, userData, jobUrl, testMode)
-        results.push({
-          job: jobUrl,
-          status: result.success ? ' Applied' : ' Failed',
-          message: result.message
-        })
-      } catch (error: any) {
-        results.push({
-          job: jobUrl,
-          status: ' Failed',
-          message: error.message
-        })
-      }
+    if (typeof jobUrls === 'string') {
+      jobUrl = jobUrls.trim()
+    } else if (Array.isArray(jobUrls)) {
+      // If array passed, take first URL
+      jobUrl = jobUrls[0]?.trim() || ''
+    } else {
+      jobUrl = ''
+    }
+    
+    // Validate URL
+    if (!jobUrl) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter a job URL' },
+        { status: 400 }
+      )
     }
 
-    return NextResponse.json({ success: true, results })
+    // Validate it's a LinkedIn URL
+    if (!jobUrl.includes('linkedin.com')) {
+      return NextResponse.json(
+        { success: false, error: 'Please enter a valid LinkedIn job URL' },
+        { status: 400 }
+      )
+    }
+
+    // Path to Python script
+    const pythonScript = path.join(process.cwd(), '..', 'automation', 'linkedin_navigator.py')
+    
+    console.log(`Processing job: ${jobUrl}`)
+    console.log(`Test mode: ${testMode}`)
+    
+    try {
+      const result = await runPythonScript(pythonScript, userData, jobUrl, testMode)
+      
+      return NextResponse.json({ 
+        success: true, 
+        results: [{
+          job: jobUrl,
+          status: result.success ? '✅ Applied Successfully' : '❌ Application Failed',
+          message: result.message
+        }]
+      })
+      
+    } catch (error: any) {
+      console.error('Python script error:', error)
+      
+      return NextResponse.json({ 
+        success: true,  // Return success to show result in UI
+        results: [{
+          job: jobUrl,
+          status: '❌ Failed',
+          message: error.message || 'Application failed'
+        }]
+      })
+    }
 
   } catch (error: any) {
     console.error('API Error:', error)
@@ -44,7 +76,12 @@ export async function POST(request: NextRequest) {
   }
 }
 
-function runPythonScript(scriptPath: string, userData: any, jobUrl: string, testMode: boolean = true): Promise<any> {
+function runPythonScript(
+  scriptPath: string, 
+  userData: any, 
+  jobUrl: string,
+  testMode: boolean = true
+): Promise<any> {
   return new Promise((resolve, reject) => {
     const args = [
       scriptPath,
@@ -63,7 +100,7 @@ function runPythonScript(scriptPath: string, userData: any, jobUrl: string, test
       args.push('--submit')
     }
 
-    // Get Python from venv
+    // Get Python from venv (project root)
     const isWindows = os.platform() === 'win32'
     const venvPath = path.join(process.cwd(), '..', 'venv')
     const pythonPath = isWindows 
@@ -72,6 +109,7 @@ function runPythonScript(scriptPath: string, userData: any, jobUrl: string, test
 
     console.log('Using Python:', pythonPath)
     console.log('Running script:', scriptPath)
+    console.log('Args:', args)
 
     const python = spawn(pythonPath, args)
 
@@ -79,28 +117,32 @@ function runPythonScript(scriptPath: string, userData: any, jobUrl: string, test
     let errorOutput = ''
 
     python.stdout.on('data', (data) => {
-      output += data.toString()
-      console.log(data.toString())
+      const text = data.toString()
+      output += text
+      console.log(text)
     })
 
     python.stderr.on('data', (data) => {
-      errorOutput += data.toString()
-      console.error(data.toString())
+      const text = data.toString()
+      errorOutput += text
+      console.error(text)
     })
 
     python.on('close', (code) => {
       if (code === 0) {
         resolve({
           success: true,
-          message: 'Application submitted successfully'
+          message: testMode 
+            ? 'Application completed (test mode - not submitted)' 
+            : 'Application submitted successfully'
         })
       } else {
-        reject(new Error(`Python script exited with code ${code}: ${errorOutput}`))
+        reject(new Error(`Application failed (exit code ${code}): ${errorOutput || 'Unknown error'}`))
       }
     })
 
     python.on('error', (error) => {
-      reject(new Error(`Failed to start Python: ${error.message}`))
+      reject(new Error(`Failed to start automation: ${error.message}`))
     })
   })
 }

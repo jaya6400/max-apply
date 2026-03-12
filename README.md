@@ -62,7 +62,7 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
        │
        ▼
 ┌─────────────┐
-│  Next.js    │  Receives job URLs
+│  Next.js    │  Receives job URL
 │  API Route  │  Spawns Python script
 └──────┬──────┘
        │
@@ -88,12 +88,18 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 ```
 
 **Flow:**
-1. User fills profile once
-2. Pastes multiple job URLs
-3. API spawns Python automation
-4. Nova Lite intelligently maps data to form fields
-5. Selenium navigates multi-step forms
-6. Application submitted or saved (test mode)
+**Steps:**
+1. Fill in your profile information once
+2. Paste a LinkedIn Easy Apply job URL
+3. Choose Test Mode to practice
+4. Click "Start AutoApply"
+5. API spawns Python automation
+6. Nova Lite intelligently maps data to form fields
+7. Selenium navigates multi-step forms
+8. Application submitted or saved (test mode)
+
+**Smart Recommendations:**  
+After applying to your specified job, the system can continue to LinkedIn's recommended similar positions, often resulting in 3-5 applications from a single URL input.
 
 ---
 
@@ -174,13 +180,13 @@ cd automation
 
 # Test mode (default)
 python linkedin_navigator.py \
-  -n "Jaya Dubey" \
+  -n "Your Name" \
   -e "your@email.com" \
   -p "9xxxxxxxxx" \
   -l "https://linkedin.com/in/yourprofile" \
   --exp-years 1 \
   --exp-months 6 \
-  --location "Jamshedpur" \
+  --location "City" \
   --job-url "https://linkedin.com/jobs/view/123456"
 
 # Production mode (actually submit)
@@ -261,6 +267,9 @@ cd frontend && npm run dev
 - Hirist.tech (Tech jobs)
 - Indeed.com (Global)
 
+**Future Enhancement:**  
+Batch processing with CSV upload for precise control over multiple specific job URLs.
+
 **Advanced Features:**
 - Resume upload automation
 - AI-generated cover letters (using Nova)
@@ -268,14 +277,12 @@ cd frontend && npm run dev
 - Chrome extension
 - Mobile app
 
-**Estimated time for Naukri integration:** 1-2 weeks
-
 ---
 
 ## 🤝 Contributing
 
 1. Fork repo
-2. Create feature branch
+2. Create a new branch
 3. Commit changes
 4. Push and open PR
 

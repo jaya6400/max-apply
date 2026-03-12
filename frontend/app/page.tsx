@@ -24,7 +24,7 @@ export default function Home() {
     linkedin: '',
     experienceYears: '0',
     experienceMonths: '0',
-    location: 'Jamshedpur'
+    location: ''
   })
   
   const [jobUrls, setJobUrls] = useState('')
@@ -137,7 +137,7 @@ export default function Home() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g., Jaya Dubey"
+                    placeholder="Your Name"
                     className="form-input"
                     value={userData.name}
                     onChange={(e) => setUserData({...userData, name: e.target.value})}
@@ -210,7 +210,7 @@ export default function Home() {
                   <label className="form-label">Location</label>
                   <input
                     type="text"
-                    placeholder="Jamshedpur"
+                    placeholder="Enter your city name..."
                     className="form-input"
                     value={userData.location}
                     onChange={(e) => setUserData({...userData, location: e.target.value})}
@@ -219,21 +219,22 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Job URLs Section */}
+            {/* Job URL Section - Single URL */}
             <div className="form-section">
-              <h2 className="form-section-title">Job URLs</h2>
+              <h2 className="form-section-title">Job URL</h2>
               <p className="form-hint">
-                Paste LinkedIn job URLs (one per line). Only Easy Apply jobs will work.
+                Paste a single LinkedIn Easy Apply job URL
               </p>
-              <textarea
-                placeholder="https://www.linkedin.com/jobs/view/123456789&#10;https://www.linkedin.com/jobs/view/987654321&#10;https://www.linkedin.com/jobs/view/456789123"
-                className="form-textarea"
-                rows={6}
+              <input
+                type="url"
+                placeholder="https://www.linkedin.com/jobs/view/123456789"
+                className="form-input"
                 value={jobUrls}
                 onChange={(e) => setJobUrls(e.target.value)}
+                required
               />
               <p className="form-hint">
-                💡 Tip: Go to LinkedIn → Jobs → Filter by "Easy Apply" → Copy job URLs
+                💡 Tip: After applying to your job, the system may continue to LinkedIn&apos;s similar recommended positions (typically 3-5 applications total)
               </p>
             </div>
 

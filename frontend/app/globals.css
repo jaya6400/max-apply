@@ -156,7 +156,7 @@
   }
 
   .form-hint {
-    @apply text-xs text-gray-500 mt-2;
+    @apply text-xs text-gray-500 mt-2 px-2 py-1 leading-relaxed;
   }
 
   /* Checkbox */

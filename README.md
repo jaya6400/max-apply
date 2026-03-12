@@ -225,6 +225,18 @@ max-apply/
 └── README.md
 ```
 
+### Environment Variables
+
+Create `.env` in project root:
+```env
+# Application mode
+MODE=development  # or production
+```
+
+**Modes:**
+- **`development`** - Test mode, doesn't submit (default)
+- **`production`** - Live mode, actually submits
+
 ### Testing
 
 **Test CLI:**

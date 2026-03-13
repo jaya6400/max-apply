@@ -88,10 +88,9 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 ```
 
 **Flow:**
-**Steps:**
 1. Fill in your profile information once
 2. Paste a LinkedIn Easy Apply job URL
-3. Click "Start AutoApply"
+3. Click "Apply For Real(WILL SUBMIT)" button
 4. API spawns Python automation
 5. Nova Lite intelligently maps data to form fields
 6. Selenium navigates multi-step forms
@@ -99,25 +98,6 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 
 **Smart Recommendations:**  
 After applying to your specified job, the system can continue to LinkedIn's recommended similar positions, often resulting in 3-5 applications from a single URL input.
-
----
-
-## 📸 Screenshots
-
-### Web Interface
-
-![Frontend UI](./screenshots/frontend.png)
-
-### CLI Mode
-
-![Submit](./screenshots/submit.png)
-*5-step automation completed - form filled and submitted in 30 seconds*
-
-![Amazon Nova Dropdown Selection](./screenshots/dropdown.png)
-*Nova Lite intelligently selecting "1 year" from 33 dropdown options*
-
-![Session Saved](./screenshots/session.png)
-*Session cookies saved - no login needed for future applications*
 
 ---
 
@@ -132,7 +112,7 @@ After applying to your specified job, the system can continue to LinkedIn's reco
 ### Installation
 ```bash
 # Clone repo
-git clone https://github.com/yourusername/max-apply.git
+git clone https://github.com/jaya6400/max-apply.git
 cd max-apply
 
 # Setup Python
@@ -165,12 +145,6 @@ npm run dev
 ```
 
 Open http://localhost:3000
-
-1. Fill your profile info
-2. Paste job URL
-3. Check **Test Mode** to practice without submitting
-4. Click "Apply For Real(WILL SUBMIT)" button
-5. Watch progress in real-time
 
 **Test Mode:**  
 ✅ Fills all forms  
@@ -214,8 +188,7 @@ python linkedin_navigator.py [args] --headless
 | 50 jobs | 100-150 hrs | 2-3 hrs | $7.50 | 98% |
 | 100 jobs | 200-300 hrs | 4-5 hrs | $15.00 | 98% |
 
-**Per application:** ~$0.15 (Nova Lite API calls)  
-**Hackathon credits:** $100 = 666 applications!
+**Per application:** ~$0.15 (Nova Lite API calls)
 
 ---
 
@@ -239,18 +212,27 @@ max-apply/
 └── README.md
 ```
 
-### Testing
+## 📸 Screenshots
 
-**Test CLI:**
-```bash
-python linkedin_navigator.py [args] --job-url "test-url"
-```
+### Web Interface
 
-**Test Web UI:**
-```bash
-cd frontend && npm run dev
-# Use test mode checkbox
-```
+> **Frontend UI**
+
+  > ![Frontend UI](./screenshots/frontend.png)
+
+### CLI Mode
+
+> ### 1. 5-step automation completed - form filled and submitted in 30 seconds
+
+> ![Submit](./screenshots/submit.PNG)
+
+> ### 2. Nova Lite intelligently selecting "1 year" from 33 dropdown options*
+
+> ![Amazon Nova Dropdown Selection](./screenshots/dropdown.PNG)
+
+>### 3. Session cookies saved - no login needed for future applications
+
+> ![Session Saved](./screenshots/session.PNG)
 
 ---
 
@@ -286,6 +268,6 @@ Batch processing with CSV upload for precise control over multiple specific job 
 
 <div align="center">
 
-**Built with ❤️ using Amazon Nova AI | Category: UI Automation**
+**Built with ⚡ using Amazon Nova AI | Category: UI Automation 🚀**
 
 </div>

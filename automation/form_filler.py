@@ -532,39 +532,57 @@ Reply with exact option:"""
     def find_submit_button(self):
         """Find Submit button"""
         try:
+            # Scroll down to make sure Submit button is visible
+            try:
+                self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
+                time.sleep(0.5)
+            except:
+                pass
+            
             try:
                 modal = self.driver.find_element(By.CLASS_NAME, "jobs-easy-apply-content")
                 buttons = modal.find_elements(By.TAG_NAME, "button")
             except:
                 buttons = self.driver.find_elements(By.TAG_NAME, "button")
             
-            for button in buttons:
-                if not button.is_displayed():
-                    continue
-                
-                button_text = button.text.lower()
-                aria_label = button.get_attribute("aria-label") or ""
-                aria_label = aria_label.lower()
-                
-                if "submit" in button_text or "submit application" in aria_label:
-                    return button
+            print(f"🔍 Checking {len(buttons)} buttons for Submit...")
             
+            for button in buttons:
+                try:
+                    if not button.is_displayed():
+                        continue
+                    
+                    button_text = button.text.lower()
+                    aria_label = (button.get_attribute("aria-label") or "").lower()
+                    
+                    # Debug output
+                    if button_text or aria_label:
+                        print(f"  Button: '{button_text}' | Aria: '{aria_label}'")
+                    
+                    # Check for submit
+                    if "submit" in button_text or "submit application" in aria_label:
+                        print(f"  ✅ FOUND SUBMIT BUTTON!")
+                        return button
+                except:
+                    continue
+            
+            print("  ❌ No Submit button found")
             return None
             
         except Exception as e:
-            print(f" Error finding submit button: {e}")
+            print(f"❌ Error finding submit button: {e}")
             return None
     
     def complete_application(self, user_data, actually_submit=False):
         """Complete entire multi-step application"""
-        print("\n Starting complete application flow...")
+        print("\n🚀 Starting complete application flow...")
         
-        max_steps = 10
+        max_steps = 15  # Increased for safety
         current_step = 1
         
         while current_step <= max_steps:
             print(f"\n{'='*60}")
-            print(f" STEP {current_step}")
+            print(f"📄 STEP {current_step}")
             print(f"{'='*60}")
             
             # Fill current page
@@ -572,48 +590,49 @@ Reply with exact option:"""
             
             time.sleep(2)
             
-            # Check for Next button
+            # ✅ CHECK FOR SUBMIT BUTTON FIRST (Priority #1)
+            submit_button = self.find_submit_button()
+            
+            if submit_button:
+                print(f"\n✅ Found Submit button: '{submit_button.text}'")
+                
+                if actually_submit:
+                    print("\n🎯 SUBMITTING APPLICATION...")
+                    try:
+                        self.driver.execute_script("arguments[0].click();", submit_button)
+                        time.sleep(3)
+                        print("\n🎉 APPLICATION SUBMITTED!")
+                        return True
+                    except Exception as e:
+                        print(f"❌ Error clicking submit: {e}")
+                        return False
+                else:
+                    print("\n⚠️  NOT submitting (test mode)")
+                    print("   Use --submit flag to submit for real")
+                    return True
+            
+            # If no submit button, look for Next button
             next_button, button_type = self.find_next_button()
             
             if next_button:
                 button_text = next_button.text or next_button.get_attribute("aria-label") or "Next"
-                print(f"\n Clicking '{button_text}' button...")
+                print(f"\n➡️  Clicking '{button_text}' button...")
                 
-                # Use JavaScript click (more reliable)
                 try:
                     self.driver.execute_script("arguments[0].click();", next_button)
-                except:
-                    next_button.click()
-                
-                time.sleep(3)
-                current_step += 1
-                continue
-            
-            # Check for Submit button
-            submit_button = self.find_submit_button()
-            
-            if submit_button:
-                print(f"\n Found Submit button: '{submit_button.text}'")
-                
-                if actually_submit:
-                    print("\n SUBMITTING APPLICATION...")
-                    try:
-                        self.driver.execute_script("arguments[0].click();", submit_button)
-                    except:
-                        submit_button.click()
                     time.sleep(3)
-                    print("\n APPLICATION SUBMITTED!")
-                    return True
-                else:
-                    print("\n  NOT submitting (test mode)")
-                    print("   Use --submit flag to submit for real")
-                    return True
+                    current_step += 1
+                    continue
+                except Exception as e:
+                    print(f"❌ Error clicking next: {e}")
+                    return False
             
-            # No next, no submit - we're done
-            print("\n No more buttons found - application complete!")
-            break
+            # No submit, no next - stuck or done
+            print("\n⚠️  No Submit or Next button found")
+            print("   Application may be incomplete or stuck")
+            return False
         
-        if current_step > max_steps:
-            print(f"\n  Stopped after {max_steps} steps (safety limit)")
-        
-        return True
+        # Hit max steps without finding submit
+        print(f"\n❌ Stopped after {max_steps} steps (safety limit)")
+        print("⚠️  Submit button never found - application incomplete!")
+        return False

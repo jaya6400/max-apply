@@ -35,10 +35,10 @@ export default function Home() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     
-    const urls = jobUrls.split('\n').filter(url => url.trim())
+    const jobUrl = jobUrls.trim()
     
-    if (urls.length === 0) {
-      alert('Please enter at least one job URL')
+    if (!jobUrl) {
+      alert('Please enter a job URL')
       return
     }
     
@@ -53,10 +53,14 @@ export default function Home() {
         },
         body: JSON.stringify({
           userData,
-          jobUrls: urls,
+          jobUrls: jobUrl,
           testMode
         })
       })
+
+      if (!response.ok) {
+        throw new Error(`Server error: ${response.status}`)
+      }
 
       const data = await response.json()
       
@@ -64,18 +68,21 @@ export default function Home() {
         setStatus(data.results)
       } else {
         setStatus([{
-          job: 'Error',
-          status: '❌ ' + data.error
+          job: jobUrl,
+          status: '❌ Failed',
+          message: data.error || 'Application failed'
         }])
       }
       
     } catch (error: any) {
+      console.error('Application error:', error)
       setStatus([{
-        job: 'Error',
-        status: '❌ ' + error.message
+        job: jobUrl,
+        status: '❌ Error',
+        message: error.message || 'Request failed'
       }])
     } finally {
-      setIsRunning(false)
+      setIsRunning(false)  
     }
   }
 

@@ -199,19 +199,31 @@ Examples:
             # Step 5: Complete entire application
             filler = FormFiller(nav.driver)
             
-            if filler.complete_application(USER_DATA, actually_submit=args.submit):
+            result = filler.complete_application(USER_DATA, actually_submit=args.submit)
+
+            if result:
                 print("\n" + "="*60)
                 print("🎉 APPLICATION FLOW COMPLETED!")
                 print("="*60)
                 
                 if args.submit:
                     print("\n✅ Application submitted successfully!")
+                    print("   Check LinkedIn 'My Jobs' → 'Applied' to verify")
                 else:
                     print("\n📊 Summary:")
                     print("   ✅ All pages filled")
                     print("   ✅ Ready to submit")
                     print("   ⚠️  Not submitted (test mode)")
                     print("\n💡 Run with --submit flag to actually apply")
+            else:
+                print("\n" + "="*60)
+                print("❌ APPLICATION INCOMPLETE!")
+                print("="*60)
+                print("\n⚠️  Issues:")
+                print("   • Submit button not found after all steps")
+                print("   • Form may have additional questions")
+                print("   • LinkedIn may have changed their form structure")
+                print("\n💡 Check the browser to see what happened")
                 
             print("\n💰 Estimated cost: ~$0.15 - $0.25")
             if not args.headless:

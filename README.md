@@ -91,12 +91,11 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 **Steps:**
 1. Fill in your profile information once
 2. Paste a LinkedIn Easy Apply job URL
-3. Choose Test Mode to practice
-4. Click "Start AutoApply"
-5. API spawns Python automation
-6. Nova Lite intelligently maps data to form fields
-7. Selenium navigates multi-step forms
-8. Application submitted or saved (test mode)
+3. Click "Start AutoApply"
+4. API spawns Python automation
+5. Nova Lite intelligently maps data to form fields
+6. Selenium navigates multi-step forms
+7. Application submitted (or saved if test mode checked)
 
 **Smart Recommendations:**  
 After applying to your specified job, the system can continue to LinkedIn's recommended similar positions, often resulting in 3-5 applications from a single URL input.
@@ -106,10 +105,19 @@ After applying to your specified job, the system can continue to LinkedIn's reco
 ## 📸 Screenshots
 
 ### Web Interface
+
 ![Frontend UI](./screenshots/frontend.png)
 
 ### CLI Mode
-![Terminal](./screenshots/cli.png)
+
+![Submit](./screenshots/submit.png)
+*5-step automation completed - form filled and submitted in 30 seconds*
+
+![Amazon Nova Dropdown Selection](./screenshots/dropdown.png)
+*Nova Lite intelligently selecting "1 year" from 33 dropdown options*
+
+![Session Saved](./screenshots/session.png)
+*Session cookies saved - no login needed for future applications*
 
 ---
 
@@ -159,9 +167,9 @@ npm run dev
 Open http://localhost:3000
 
 1. Fill your profile info
-2. Paste job URLs (one per line)
+2. Paste job URL
 3. Check **Test Mode** to practice without submitting
-4. Click "Start AutoApply"
+4. Click "Apply For Real(WILL SUBMIT)" button
 5. Watch progress in real-time
 
 **Test Mode:**  
@@ -230,18 +238,6 @@ max-apply/
 ├── requirements.txt
 └── README.md
 ```
-
-### Environment Variables
-
-Create `.env` in project root:
-```env
-# Application mode
-MODE=development  # or production
-```
-
-**Modes:**
-- **`development`** - Test mode, doesn't submit (default)
-- **`production`** - Live mode, actually submits
 
 ### Testing
 

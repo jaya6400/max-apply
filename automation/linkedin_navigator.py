@@ -226,8 +226,14 @@ Examples:
                 print("\n💡 Check the browser to see what happened")
                 
             print("\n💰 Estimated cost: ~$0.15 - $0.25")
-            if not args.headless:
+
+            # Only wait for input if running from CLI (interactive terminal)
+            # Don't block when called from API
+            if not args.headless and sys.stdin and sys.stdin.isatty():
                 input("\nPress Enter to close browser...")
+            else:
+                print("Closing browser in 2 seconds...")
+                time.sleep(2)
         
         else:
             print("\n⚠️  This job doesn't have Easy Apply")

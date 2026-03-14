@@ -15,7 +15,7 @@ bedrock = boto3.client('bedrock-runtime', region_name='us-east-1')
 def ask_nova(question):
     """Ask Nova Lite for intelligent decisions"""
     response = bedrock.invoke_model(
-        modelId='amazon.nova-lite-v1:0',
+        modelId='us.amazon.nova-2-lite-v1:0',
         body=json.dumps({
             "messages": [{"role": "user", "content": [{"text": question}]}],
             "inferenceConfig": {"max_new_tokens": 50}

@@ -256,7 +256,7 @@ Reply with ONLY the value to fill:"""
         
         try:
             response = self.bedrock.invoke_model(
-                modelId='amazon.nova-lite-v1:0',
+                modelId='us.amazon.nova-2-lite-v1:0',
                 body=json.dumps({
                     "messages": [{"role": "user", "content": [{"text": prompt}]}],
                     "inferenceConfig": {"max_new_tokens": 100, "temperature": 0.7}
@@ -301,7 +301,7 @@ Reply with exact option:"""
         
         try:
             response = self.bedrock.invoke_model(
-                modelId='amazon.nova-lite-v1:0',
+                modelId='us.amazon.nova-2-lite-v1:0',
                 body=json.dumps({
                     "messages": [{"role": "user", "content": [{"text": prompt}]}],
                     "inferenceConfig": {"max_new_tokens": 50, "temperature": 0.3}

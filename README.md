@@ -264,6 +264,10 @@ Batch processing with CSV upload for precise control over multiple specific job 
 
 ---
 
+## 📝 Blog Post
+
+[Read the full writeup on AWS Builder](https://builder.aws.com/content/3Az1XAY8aBBudTDVCXMnnJ0ttGZ/from-100-hours-to-30-minutes-building-job-automation-for-indias-job-seekers-with-amazon-nova-ai)
+
 <div align="center">
 
 **Built with ⚡ using Amazon Nova AI | Category: UI Automation 🚀**

@@ -2,13 +2,11 @@
 
 > Apply to 10+ LinkedIn jobs in minutes using Amazon Nova AI
 
-**🔗 Live Deployment:** **_[Website Link](https://max-apply.vercel.app)_**
+**🔗 Live Deployment:** **_[Website Link](https://max-apply-jd.vercel.app)_**
 
 ---
 
 **📺 Demo Video**
-
-https://github.com/user-attachments/assets/your-video-id-here.mp4
 
 ---
 
@@ -49,7 +47,7 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 
 **Frontend:** Next.js 16, TypeScript, Tailwind CSS, React 19  
 **Backend:** Python 3.13, Selenium, AWS Bedrock  
-**AI:** Amazon Nova Lite  
+**AI:** Amazon Nova Lite 2 
 **Hosting:** Vercel (frontend)
 
 ---

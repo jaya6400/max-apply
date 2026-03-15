@@ -103,7 +103,7 @@ export default function Home() {
 
         {/* Demo Banner */}
         <a
-          href="https://youtube.com/your-demo-link"
+          href="https://youtu.be/iKr0cAODe50?si=XS9-BDrNgv06Xeyo"
           target="_blank"
           rel="noopener noreferrer"
           className="demo-banner"

@@ -14,6 +14,7 @@ interface UserData {
 interface StatusItem {
   job: string
   status: string
+  message?: string
 }
 
 export default function Home() {

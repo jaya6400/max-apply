@@ -7,7 +7,7 @@ print("🧪 Testing Nova 2 Lite from India...\n")
 
 try:
     response = bedrock_runtime.invoke_model(
-        modelId='amazon.nova-lite-v1:0',  # ← Use Nova Lite (not Nova 2 Lite)
+        modelId='us.amazon.nova-2-lite-v1:0',  # ← Use Nova Lite (not Nova 2 Lite)
         body=json.dumps({
             "messages": [
                 {

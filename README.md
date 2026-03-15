@@ -2,13 +2,11 @@
 
 > Apply to 10+ LinkedIn jobs in minutes using Amazon Nova AI
 
-**🔗 Live Deployment:** **_[Website Link](https://max-apply.vercel.app)_**
+**🔗 Live Deployment:** **_[Website Link](https://max-apply-jd.vercel.app)_**
 
 ---
 
-**📺 Demo Video**
-
-https://github.com/user-attachments/assets/your-video-id-here.mp4
+**📺 Demo Video:** **_[Link](https://youtu.be/iKr0cAODe50?si=XS9-BDrNgv06Xeyo)_**
 
 ---
 
@@ -49,7 +47,7 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 
 **Frontend:** Next.js 16, TypeScript, Tailwind CSS, React 19  
 **Backend:** Python 3.13, Selenium, AWS Bedrock  
-**AI:** Amazon Nova Lite  
+**AI:** Amazon Nova Lite 2 
 **Hosting:** Vercel (frontend)
 
 ---
@@ -62,7 +60,7 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
        │
        ▼
 ┌─────────────┐
-│  Next.js    │  Receives job URLs
+│  Next.js    │  Receives job URL
 │  API Route  │  Spawns Python script
 └──────┬──────┘
        │
@@ -88,22 +86,16 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 ```
 
 **Flow:**
-1. User fills profile once
-2. Pastes multiple job URLs
-3. API spawns Python automation
-4. Nova Lite intelligently maps data to form fields
-5. Selenium navigates multi-step forms
-6. Application submitted or saved (test mode)
+1. Fill in your profile information once
+2. Paste a LinkedIn Easy Apply job URL
+3. Click "Apply For Real(WILL SUBMIT)" button
+4. API spawns Python automation
+5. Nova Lite intelligently maps data to form fields
+6. Selenium navigates multi-step forms
+7. Application submitted (or saved if test mode checked)
 
----
-
-## 📸 Screenshots
-
-### Web Interface
-![Frontend UI](./screenshots/frontend.png)
-
-### CLI Mode
-![Terminal](./screenshots/cli.png)
+**Smart Recommendations:**  
+After applying to your specified job, the system can continue to LinkedIn's recommended similar positions, often resulting in 3-5 applications from a single URL input.
 
 ---
 
@@ -118,7 +110,7 @@ Job seekers waste **2-3 hours per application** filling repetitive forms with th
 ### Installation
 ```bash
 # Clone repo
-git clone https://github.com/yourusername/max-apply.git
+git clone https://github.com/jaya6400/max-apply.git
 cd max-apply
 
 # Setup Python
@@ -152,12 +144,6 @@ npm run dev
 
 Open http://localhost:3000
 
-1. Fill your profile info
-2. Paste job URLs (one per line)
-3. Check **Test Mode** to practice without submitting
-4. Click "Start AutoApply"
-5. Watch progress in real-time
-
 **Test Mode:**  
 ✅ Fills all forms  
 ✅ Shows what would happen  
@@ -174,13 +160,13 @@ cd automation
 
 # Test mode (default)
 python linkedin_navigator.py \
-  -n "Jaya Dubey" \
+  -n "Your Name" \
   -e "your@email.com" \
   -p "9xxxxxxxxx" \
   -l "https://linkedin.com/in/yourprofile" \
   --exp-years 1 \
   --exp-months 6 \
-  --location "Jamshedpur" \
+  --location "City" \
   --job-url "https://linkedin.com/jobs/view/123456"
 
 # Production mode (actually submit)
@@ -200,8 +186,7 @@ python linkedin_navigator.py [args] --headless
 | 50 jobs | 100-150 hrs | 2-3 hrs | $7.50 | 98% |
 | 100 jobs | 200-300 hrs | 4-5 hrs | $15.00 | 98% |
 
-**Per application:** ~$0.15 (Nova Lite API calls)  
-**Hackathon credits:** $100 = 666 applications!
+**Per application:** ~$0.15 (Nova Lite API calls)
 
 ---
 
@@ -225,18 +210,27 @@ max-apply/
 └── README.md
 ```
 
-### Testing
+## 📸 Screenshots
 
-**Test CLI:**
-```bash
-python linkedin_navigator.py [args] --job-url "test-url"
-```
+### Web Interface
 
-**Test Web UI:**
-```bash
-cd frontend && npm run dev
-# Use test mode checkbox
-```
+> **Frontend UI**
+
+  > ![Frontend UI](./screenshots/frontend.png)
+
+### CLI Mode
+
+> ### 1. 5-step automation completed - form filled and submitted in 30 seconds
+
+> ![Submit](./screenshots/submit.PNG)
+
+> ### 2. Nova Lite intelligently selecting "1 year" from 33 dropdown options*
+
+> ![Amazon Nova Dropdown Selection](./screenshots/dropdown.PNG)
+
+>### 3. Session cookies saved - no login needed for future applications
+
+> ![Session Saved](./screenshots/session.PNG)
 
 ---
 
@@ -249,6 +243,9 @@ cd frontend && npm run dev
 - Hirist.tech (Tech jobs)
 - Indeed.com (Global)
 
+**Future Enhancement:**  
+Batch processing with CSV upload for precise control over multiple specific job URLs.
+
 **Advanced Features:**
 - Resume upload automation
 - AI-generated cover letters (using Nova)
@@ -256,14 +253,12 @@ cd frontend && npm run dev
 - Chrome extension
 - Mobile app
 
-**Estimated time for Naukri integration:** 1-2 weeks
-
 ---
 
 ## 🤝 Contributing
 
 1. Fork repo
-2. Create feature branch
+2. Create a new branch
 3. Commit changes
 4. Push and open PR
 
@@ -271,6 +266,6 @@ cd frontend && npm run dev
 
 <div align="center">
 
-**Built with ❤️ using Amazon Nova AI | Category: UI Automation**
+**Built with ⚡ using Amazon Nova AI | Category: UI Automation 🚀**
 
 </div>
